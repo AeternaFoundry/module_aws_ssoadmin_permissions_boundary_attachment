@@ -15,5 +15,13 @@ resource "aws_ssoadmin_permissions_boundary_attachment" "ssoadmin_permissions_bo
     }
     managed_policy_arn = each.value.permissions_boundary.managed_policy_arn
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 

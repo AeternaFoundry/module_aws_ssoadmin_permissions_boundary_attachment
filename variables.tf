@@ -11,6 +11,9 @@ Required:
         - managed_policy_arn (optional)
 Optional:
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -24,6 +27,10 @@ EOT
       }))
       managed_policy_arn = optional(string)
     })
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
